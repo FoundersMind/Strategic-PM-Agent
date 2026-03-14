@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Strategic Project Planner Agent</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="app-header">
+        <div>
+          <h1>Strategic Project Planner Agent</h1>
+          <p>From idea to execution in one place.</p>
+        </div>
+      </header>
+
+      <main class="app-main">
+        <section class="layout-left">
+          <section class="card">
+            <h2>Command console</h2>
+            <p class="muted">
+              Describe your initiative and let the agent draft strategy, PRD, and an execution outline.
+            </p>
+
+            <form id="console-form" class="console-form">
+              <label class="field">
+                <span>Project name</span>
+                <input
+                  id="project-name"
+                  type="text"
+                  value="New Strategic Initiative"
+                  placeholder="e.g. AI Strategic Planner"
+                />
+              </label>
+
+              <label class="field">
+                <span>Idea / problem statement</span>
+                <textarea
+                  id="idea-input"
+                  rows="5"
+                  placeholder="Describe the product idea, ICP, and constraints..."
+                ></textarea>
+              </label>
+
+              <div class="actions">
+                <button id="run-button" type="submit">Generate strategy &amp; PRD</button>
+              </div>
+            </form>
+
+            <div id="error-banner" class="alert error" style="display: none"></div>
+          </section>
+
+          <section class="card">
+            <h2>Scenario simulation</h2>
+            <p class="muted">
+              Ask a what-if question and explore how changes to headcount or budget could affect delivery.
+            </p>
+
+            <form id="simulation-form" class="console-form">
+              <label class="field">
+                <span>What-if question</span>
+                <textarea
+                  id="scenario-question"
+                  rows="3"
+                  placeholder='e.g. "What if we reduce budget by 20%?"'
+                ></textarea>
+              </label>
+
+              <div class="field-grid">
+                <label class="field">
+                  <span>Budget change (%)</span>
+                  <input
+                    id="scenario-budget"
+                    type="number"
+                    placeholder="-20 for -20%"
+                  />
+                </label>
+                <label class="field">
+                  <span>Headcount change (%)</span>
+                  <input
+                    id="scenario-headcount"
+                    type="number"
+                    placeholder="10 for +10%"
+                  />
+                </label>
+              </div>
+
+              <div class="actions">
+                <button id="scenario-run-button" type="submit">
+                  Run scenario
+                </button>
+              </div>
+            </form>
+
+            <div id="scenario-error-banner" class="alert error" style="display: none"></div>
+          </section>
+        </section>
+
+        <section class="layout-right">
+          <section id="strategy-card" class="card" style="display: none">
+            <h2>Strategy</h2>
+            <p class="muted" id="strategy-subtitle">First-pass strategy based on your idea.</p>
+
+            <dl class="definition-list">
+              <div>
+                <dt>ICP</dt>
+                <dd id="strategy-icp"></dd>
+              </div>
+              <div>
+                <dt>Problem statement</dt>
+                <dd id="strategy-problem"></dd>
+              </div>
+              <div>
+                <dt>Positioning</dt>
+                <dd id="strategy-positioning"></dd>
+              </div>
+              <div>
+                <dt>Monetization</dt>
+                <dd id="strategy-monetization"></dd>
+              </div>
+              <div>
+                <dt>Key risks</dt>
+                <dd id="strategy-risks"></dd>
+              </div>
+            </dl>
+          </section>
+
+          <section id="prd-card" class="card" style="display: none">
+            <h2>PRD</h2>
+            <p class="muted" id="prd-subtitle"></p>
+
+            <div class="prd-content">
+              <div>
+                <h3>Overview</h3>
+                <p><strong>Title:</strong> <span id="prd-title"></span></p>
+                <p id="prd-constraints-wrap" style="display: none">
+                  <strong>Constraints:</strong> <span id="prd-constraints"></span>
+                </p>
+              </div>
+
+              <div>
+                <h3>Features</h3>
+                <ul id="feature-list" class="feature-list"></ul>
+              </div>
+            </div>
+          </section>
+
+          <section id="analytics-card" class="card" style="display: none">
+            <h2>Execution analytics</h2>
+            <p class="muted">Basic forecast based on the initial sprint plan.</p>
+            <dl class="definition-list">
+              <div>
+                <dt>Total story points</dt>
+                <dd id="metric-total-points"></dd>
+              </div>
+              <div>
+                <dt>Completed points</dt>
+                <dd id="metric-completed-points"></dd>
+              </div>
+              <div>
+                <dt>Velocity (points)</dt>
+                <dd id="metric-velocity"></dd>
+              </div>
+              <div>
+                <dt>Remaining points</dt>
+                <dd id="metric-remaining"></dd>
+              </div>
+            </dl>
+          </section>
+
+          <section id="org-card" class="card" style="display: none">
+            <h2>Org / leadership insights</h2>
+            <p class="muted">High-level signals to guide resourcing and focus.</p>
+            <dl class="definition-list">
+              <div>
+                <dt>Portfolio load</dt>
+                <dd id="org-portfolio-load"></dd>
+              </div>
+              <div>
+                <dt>Risk signals</dt>
+                <dd id="org-risk-signals"></dd>
+              </div>
+              <div>
+                <dt>Executive note</dt>
+                <dd id="org-executive-note"></dd>
+              </div>
+            </dl>
+          </section>
+
+          <section id="placeholder-card" class="placeholder">
+            <h2>Strategy &amp; PRD workspace</h2>
+            <p>Run a plan from the console to see the generated strategy and PRD here.</p>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
+
