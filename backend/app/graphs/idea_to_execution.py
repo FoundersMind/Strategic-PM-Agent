@@ -124,16 +124,17 @@ async def analytics_and_risk_node(state: IdeaToExecutionState) -> IdeaToExecutio
 def build_idea_to_execution_graph() -> StateGraph:
     graph = StateGraph(IdeaToExecutionState)
 
-    graph.add_node("strategy", strategy_node)
+    # Node names must not match state keys (e.g. "strategy", "prd")
+    graph.add_node("strategy_agent", strategy_node)
     graph.add_node("market_research", market_research_node)
-    graph.add_node("prd", prd_node)
+    graph.add_node("prd_agent", prd_node)
     graph.add_node("planning", planning_node)
     graph.add_node("analytics_and_risk", analytics_and_risk_node)
 
-    graph.set_entry_point("strategy")
-    graph.add_edge("strategy", "market_research")
-    graph.add_edge("market_research", "prd")
-    graph.add_edge("prd", "planning")
+    graph.set_entry_point("strategy_agent")
+    graph.add_edge("strategy_agent", "market_research")
+    graph.add_edge("market_research", "prd_agent")
+    graph.add_edge("prd_agent", "planning")
     graph.add_edge("planning", "analytics_and_risk")
     graph.add_edge("analytics_and_risk", END)
 

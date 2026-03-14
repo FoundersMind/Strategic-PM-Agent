@@ -1,9 +1,21 @@
 from __future__ import annotations
 
-from typing import List
+import json
+from typing import Any, List
 
 from app.agents.interfaces import PRDAgentInput, PRDAgentOutput
 from app.schemas.core import Feature, PRD
+
+
+def _constraints_to_str(value: Any) -> str | None:
+    """PRD.constraints expects str | None; strategy may have a dict."""
+    if value is None:
+        return None
+    if isinstance(value, str):
+        return value
+    if isinstance(value, dict):
+        return json.dumps(value) if value else None
+    return str(value)
 
 
 class PRDAgent:
@@ -26,7 +38,7 @@ class PRDAgent:
             user_stories=[],
             acceptance_criteria=[],
             metrics=[],
-            constraints=strategy.get("constraints"),
+            constraints=_constraints_to_str(strategy.get("constraints")),
         )
 
         features: List[Feature] = [
